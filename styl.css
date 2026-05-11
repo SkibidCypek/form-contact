@@ -1,0 +1,126 @@
+:root {
+    --primary-green: #0c7d69;
+    --dark-green: #2b4341;
+    --error-red: #d73d3d;
+    --border-color: #86a2a0;
+    --bg-light: #e0f2f1;
+    --white: #ffffff;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    font-family: 'Karla', sans-serif; /* Recommended font for this challenge */
+    background-color: var(--bg-light);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    background: var(--white);
+    padding: 40px;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 680px;
+}
+
+/* Success Banner */
+#success-banner {
+    display: none;
+    background-color: var(--dark-green);
+    color: var(--white);
+    padding: 24px;
+    border-radius: 12px;
+    margin-bottom: 24px;
+    width: 100%;
+    max-width: 680px;
+}
+#success-banner.show { display: block; }
+.success-header { display: flex; align-items: center; gap: 10px; font-weight: 700; margin-bottom: 8px; }
+
+/* Grid for Desktop */
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+
+.field-group { margin-bottom: 24px; display: flex; flex-direction: column; }
+label { color: var(--dark-green); margin-bottom: 8px; cursor: pointer; }
+
+input[type="text"], input[type="email"], textarea {
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 12px 16px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+input:hover, textarea:hover { border-color: var(--primary-green); }
+input:focus, textarea:focus { border-color: var(--primary-green); }
+
+/* Radio Options */
+.radio-options { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+
+.option-item {
+    border: 1px solid var(--border-color);
+    padding: 12px 16px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: background 0.2s;
+}
+
+.option-item:has(input:checked) {
+    background-color: var(--bg-light);
+    border-color: var(--primary-green);
+}
+
+/* Custom Radio/Checkbox Logic */
+input[type="radio"], input[type="checkbox"] { width: 0; height: 0; position: absolute; opacity: 0; }
+
+.custom-radio, .custom-checkbox {
+    width: 20px;
+    height: 20px;
+    border: 1px solid var(--border-color);
+    display: inline-block;
+    flex-shrink: 0;
+}
+.custom-radio { border-radius: 50%; }
+.custom-checkbox { border-radius: 2px; }
+
+input[type="radio"]:checked + .custom-radio {
+    background: url('icon-radio-selected.svg') no-repeat center; /* Update path */
+    border: none;
+}
+
+input[type="checkbox"]:checked + .custom-checkbox {
+    background: url('icon-checkbox-check.svg') no-repeat center; /* Update path */
+    border: none;
+}
+
+/* Error States */
+.error-text { color: var(--error-red); font-size: 0.9rem; margin-top: 8px; display: none; }
+.field-group.error .error-text { display: block; }
+.field-group.error input, .field-group.error textarea { border-color: var(--error-red); }
+
+/* Button */
+.submit-btn {
+    background-color: var(--primary-green);
+    color: white;
+    border: none;
+    padding: 18px;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+.submit-btn:hover { opacity: 0.9; }
+
+/* Mobile View */
+@media (max-width: 600px) {
+    .row, .radio-options { grid-template-columns: 1fr; }
+    .container { padding: 24px; }
+}

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us</title>
+    <link rel="stylesheet" href="styl.css">
+</head>
+<body>
+
+    <div id="success-banner">
+        <div class="success-header">
+            <img src="icon-success-check.svg" alt="" class="status-icon">
+            Message Sent!
+        </div>
+        <p>Thanks for completing the form. We'll be in touch soon!</p>
+    </div>
+
+    <main class="container">
+        <form id="contactForm" novalidate>
+            <h1>Contact Us</h1>
+
+            <div class="row">
+                <div class="field-group">
+                    <label for="first-name">First Name *</label>
+                    <input type="text" id="first-name" required>
+                    <span class="error-text">This field is required</span>
+                </div>
+                <div class="field-group">
+                    <label for="last-name">Last Name *</label>
+                    <input type="text" id="last-name" required>
+                    <span class="error-text">This field is required</span>
+                </div>
+            </div>
+
+            <div class="field-group">
+                <label for="email">Email Address *</label>
+                <input type="email" id="email" required>
+                <span class="error-text">Please enter a valid email address</span>
+            </div>
+
+            <div class="field-group">
+                <label>Query Type *</label>
+                <div class="radio-options">
+                    <label class="option-item">
+                        <input type="radio" name="query" value="general" required>
+                        <span class="custom-radio"></span>
+                        General Enquiry
+                    </label>
+                    <label class="option-item">
+                        <input type="radio" name="query" value="support" required>
+                        <span class="custom-radio"></span>
+                        Support Request
+                    </label>
+                </div>
+                <span class="error-text">Please select a query type</span>
+            </div>
+
+            <div class="field-group">
+                <label for="message">Message *</label>
+                <textarea id="message" required></textarea>
+                <span class="error-text">This field is required</span>
+            </div>
+
+            <div class="field-group checkbox-group">
+                <label class="checkbox-container">
+                    <input type="checkbox" required>
+                    <span class="custom-checkbox"></span>
+                    I consent to being contacted by the team *
+                </label>
+                <span class="error-text">To submit this form, please consent to being contacted</span>
+            </div>
+
+            <button type="submit" class="submit-btn">Submit</button>
+        </form>
+    </main>
+
+    <script>
+        const form = document.getElementById('contactForm');
+        const successBanner = document.getElementById('success-banner');
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            let isAllValid = true;
+            const groups = document.querySelectorAll('.field-group');
+
+            groups.forEach(group => {
+                const inputs = group.querySelectorAll('input, textarea');
+                let isValid = true;
+
+                inputs.forEach(input => {
+                    if (input.type === 'radio') {
+                        const name = input.getAttribute('name');
+                        if (!group.querySelector(`input[name="${name}"]:checked`)) isValid = false;
+                    } else if (input.type === 'checkbox') {
+                        if (!input.checked) isValid = false;
+                    } else {
+                        if (!input.checkValidity()) isValid = false;
+                    }
+                });
+
+                if (!isValid) {
+                    group.classList.add('error');
+                    isAllValid = false;
+                } else {
+                    group.classList.remove('error');
+                }
+            });
+
+            if (isAllValid) {
+                successBanner.classList.add('show');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                form.reset();
+                // Remove success message after 5 seconds
+                setTimeout(() => successBanner.classList.remove('show'), 5000);
+            }
+        });
+    </script>
+</body>
+</html>
